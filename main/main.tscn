@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://kfo5xmsflaid"]
+
+[ext_resource type="PackedScene" uid="uid://f41lvawpc3o" path="res://scenes/player/player.tscn" id="1_53q0u"]
+[ext_resource type="PackedScene" uid="uid://b6jbj0553u4ja" path="res://scenes/world/Forest.tscn" id="2_xwkvk"]
+
+[node name="Main" type="Node2D"]
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Forest" parent="World" instance=ExtResource("2_xwkvk")]
+
+[node name="Player" parent="World" instance=ExtResource("1_53q0u")]
+position = Vector2(136, 97)
+
+[node name="UI" type="Node2D" parent="."]
