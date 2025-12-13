@@ -1,10 +1,12 @@
-[gd_scene load_steps=13 format=4 uid="uid://tx2phsxji1mu"]
+[gd_scene load_steps=15 format=4 uid="uid://tx2phsxji1mu"]
 
+[ext_resource type="Script" uid="uid://ba74fffmpfocm" path="res://scenes/world/meadow.gd" id="1_iic5t"]
 [ext_resource type="AudioStream" uid="uid://dldx370200rcr" path="res://assets/sound/background_2.ogg" id="1_ns268"]
 [ext_resource type="Texture2D" uid="uid://cj50d7kbdlaid" path="res://assets/tilesets/Water.png" id="2_nkktr"]
 [ext_resource type="Texture2D" uid="uid://bh388m0ssef00" path="res://assets/tilesets/Grass.png" id="3_ivtu7"]
 [ext_resource type="Texture2D" uid="uid://cgltkbsccjju7" path="res://assets/tilesets/Hills.png" id="4_urpya"]
 [ext_resource type="Texture2D" uid="uid://dbtqvlmwufwxo" path="res://assets/objects/grass_biom.png" id="5_urpya"]
+[ext_resource type="PackedScene" uid="uid://cu0nil6ge2u5n" path="res://scenes/items/teleport.tscn" id="7_2nmmn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4i2qi"]
 texture = ExtResource("2_nkktr")
@@ -247,6 +249,7 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_ppsty")
 
 [node name="Meadow" type="Node2D"]
+script = ExtResource("1_iic5t")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("1_ns268")
@@ -265,3 +268,9 @@ tile_set = SubResource("TileSet_ppsty")
 y_sort_enabled = true
 tile_map_data = PackedByteArray("AAAbABoAAAABAAAAAAAbABYAAAABAAAAAAAfABoAAAABAAAAAAAdABkAAAABAAAAAAAaABgAAAABAAAAAAAdABcAAAADAAAAAAArABoAAAADAAAAAAAdABsAAAACAAQAAAAcABgAAAAFAAAAAAAaABYAAAAIAAEAAAArABUAAAAAAAAAAAAoABcAAAAAAAAAAAAqABgAAAAAAAAAAAAtABgAAAAAAAAAAAAtABYAAAAAAAAAAAArABcAAAAAAAAAAAApABYAAAAAAAAAAAApABQAAAAAAAAAAAAtABQAAAAAAAAAAAApABkAAAAIAAAAAAAqABUAAAAFAAIAAAAnAB4AAAAIAAQAAAAqAB0AAAAIAAQAAAAsAB4AAAAIAAQAAAAtAB0AAAAIAAQAAAAiAB0AAAAHAAQAAAAiAB4AAAAHAAQAAAAcAB4AAAAHAAQAAAAfAB0AAAAHAAQAAAAlAB4AAAAHAAQAAAAXABoAAAAHAAQAAAAaAA4AAAAAAAAAAAAcAA0AAAAAAAAAAAAZAAwAAAAAAAAAAAAaABEAAAAAAAAAAAAcABAAAAAAAAAAAAAbABMAAAAAAAAAAAAaABQAAAAAAAAAAAAcABMAAAAAAAAAAAAaAA8AAAAAAAAAAAAbAA4AAAAAAAAAAAAbAAwAAAAAAAAAAAAsAA4AAAAAAAAAAAApAA8AAAAAAAAAAAApABAAAAAAAAAAAAAqABEAAAAAAAAAAAAtABEAAAAAAAAAAAAfAAwAAAAAAAAAAAAfAA0AAAAAAAAAAAAeAA8AAAAAAAAAAAAeAA4AAAAAAAAAAAAfAA4AAAAAAAAAAAAjAA4AAAAAAAAAAAAjAA0AAAAAAAAAAAAlAA0AAAAAAAAAAAAlAA8AAAAAAAAAAAAoAA4AAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_0v7di")
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(576, 345)
+
+[node name="Teleport" parent="." instance=ExtResource("7_2nmmn")]
+position = Vector2(534, 228)
