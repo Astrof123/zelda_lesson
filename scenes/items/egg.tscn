@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://byv56o8a3ncsb"]
+
+[ext_resource type="Script" uid="uid://cb0t62f2jnhk6" path="res://scenes/items/egg.gd" id="1_l01dm"]
+[ext_resource type="Texture2D" uid="uid://q4pkoqo7q5se" path="res://assets/objects/egg.png" id="2_p6bn1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lel8g"]
+radius = 14.035668
+
+[node name="Egg" type="Node2D"]
+script = ExtResource("1_l01dm")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_p6bn1")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_lel8g")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

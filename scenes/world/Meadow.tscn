@@ -274,3 +274,7 @@ position = Vector2(576, 345)
 
 [node name="Teleport" parent="." instance=ExtResource("7_2nmmn")]
 position = Vector2(534, 228)
+
+[node name="Teleport2" parent="." instance=ExtResource("7_2nmmn")]
+position = Vector2(630, 263)
+destination = "maze"

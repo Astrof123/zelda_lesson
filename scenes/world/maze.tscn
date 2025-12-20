@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://b0ubva51vuptp"]
+
+[ext_resource type="TileSet" uid="uid://cnkq15uio7qk3" path="res://scenes/world/Forest.tres" id="1_btcdm"]
+[ext_resource type="Script" uid="uid://xppotsm4k5tx" path="res://scenes/world/maze.gd" id="1_m7bd6"]
+[ext_resource type="TileSet" uid="uid://qbfm1aeq0udd" path="res://scenes/world/Ground.tres" id="2_m7bd6"]
+[ext_resource type="PackedScene" uid="uid://cu0nil6ge2u5n" path="res://scenes/items/teleport.tscn" id="4_jh6gf"]
+
+[node name="Maze" type="Node2D"]
+script = ExtResource("1_m7bd6")
+complexity = 0.1
+density = 0.8
+size = Vector2i(50, 50)
+
+[node name="Water" type="TileMapLayer" parent="."]
+tile_set = ExtResource("1_btcdm")
+
+[node name="Ground" type="TileMapLayer" parent="."]
+tile_set = ExtResource("2_m7bd6")
+
+[node name="Teleport" parent="." instance=ExtResource("4_jh6gf")]
+position = Vector2(1, -4)
+destination = "meadow"

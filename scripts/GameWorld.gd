@@ -2,12 +2,16 @@ extends Node
 
 @onready var levels = {
 	"meadow": "res://scenes/world/Meadow.tscn",
-	"random_forest": "res://scenes/world/Forest.tscn"
+	"random_forest": "res://scenes/world/Forest.tscn",
+	"maze": "res://scenes/world/maze.tscn"
 }
 
 var world: Node2D = null
 var player: CharacterBody2D = null
 var current_level: Node2D = null
+
+
+var isPickedUpEgg = false;
 
 
 func _set_world(node: Node2D):
